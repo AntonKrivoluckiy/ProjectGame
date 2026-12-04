@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://7v3xyy3cfymx" path="res://scenes/ResourcesUI.tscn" id="9_w6rw3"]
 [ext_resource type="PackedScene" uid="uid://bdgcrtufp0u3p" path="res://scenes/Buildings.tscn" id="10_mkgaw"]
 [ext_resource type="Script" uid="uid://ccla3lnviq77g" path="res://Citizens/CitizenRender.gd" id="11_n3y8f"]
+[ext_resource type="PackedScene" uid="uid://boisln0ptlig5" path="res://scenes/Plants.tscn" id="12_hs4ij"]
 
 [node name="Main-Game" type="Node2D" unique_id=8242718]
 script = ExtResource("1_t6e36")
@@ -27,7 +28,6 @@ script = ExtResource("3_6vtbp")
 script = ExtResource("4_2lmq3")
 
 [node name="GameMenu" parent="MapGenerator/GameMenu" unique_id=1785710981 instance=ExtResource("4_6vtbp")]
-script = null
 
 [node name="BuildMenu" type="CanvasLayer" parent="MapGenerator" unique_id=445518765]
 
@@ -47,6 +47,10 @@ script = ExtResource("6_stese")
 script = ExtResource("8_t414d")
 
 [node name="ResourcesUI" parent="MapGenerator/Resources" unique_id=1356875824 instance=ExtResource("9_w6rw3")]
+
+[node name="PlantsRoot" type="Node2D" parent="MapGenerator" unique_id=241070393]
+
+[node name="Plants" parent="MapGenerator/PlantsRoot" unique_id=630905407 instance=ExtResource("12_hs4ij")]
 
 [node name="Buildings" parent="." unique_id=625797992 instance=ExtResource("10_mkgaw")]
 

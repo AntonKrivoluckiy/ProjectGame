@@ -110,7 +110,7 @@ func PropInit():
 		"walk_speed": 0.4,
 		"swim": false,
 		"swim_speed": 0.0,
-		"fertility": 0.4,
+		"fertility": 0.0,
 		"can_have_builds": false,
 		"have_builds": false 
 	})

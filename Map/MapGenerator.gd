@@ -107,10 +107,8 @@ func GenerateRegionMap() -> void:
 			tile_data[tile_pos] = TileDatabase.CreateCellData(cell_type)
 	
 	TileDatabase.SetMapData(tile_data, MapWidth, MapHeight)
+	GeneratePlants()
 	camera.update_bounds(MapWidth, MapHeight, TileSize)
-	print("Map seed=", world_seed,
-			" height=", MapGenSettings.height_level,
-			" humidity=", MapGenSettings.humidity_level)
 
 func _make_noise(seed_value: int, frequency: float) -> FastNoiseLite:
 	var n := FastNoiseLite.new()
@@ -203,6 +201,133 @@ func _is_pointer_over_blocking_ui() -> bool:
 		return true
 	return false
 
+const PLANT_SCENE := preload("res://scenes/Plants.tscn")
+const TILE := 16.0
+
+# шансы за одну клетку (подкручивай)
+const CHANCE := {
+	# biome → { grass, bush, tree }
+	TileDatabase.TileType.Field:      {"grass": 0.04, "bush": 0.008, "tree": 0.001},
+	TileDatabase.TileType.Smalforest: {"grass": 0.03, "bush": 0.02,  "tree": 0.015},
+	TileDatabase.TileType.Forest:     {"grass": 0.02, "bush": 0.03,  "tree": 0.04},
+	TileDatabase.TileType.Bigforest:  {"grass": 0.01, "bush": 0.04,  "tree": 0.07},
+	TileDatabase.TileType.Hills:      {"grass": 0.02, "bush": 0.01,  "tree": 0.008},
+}
+
+@onready var plants_root: Node2D = $PlantsRoot  # создай ноду
+
+func GeneratePlants() -> void:
+	# очистить старые (если перегенерация)
+	for c in plants_root.get_children():
+		c.queue_free()
+	
+	var rng := RandomNumberGenerator.new()
+	rng.seed = world_seed + 99  # стабильно от seed карты
+	
+	# тот же moisture-шум, что у биомов
+	var noise_m := _make_noise(world_seed + 1, moisture_frequency)
+	var moisture_bias: float = (MapGenSettings.humidity_level - 0.5) * 0.4
+	
+	const MIN_FERTILITY_GRASS := 0.3
+	const MIN_FERTILITY_BUSH := 0.4
+	const MIN_FERTILITY_TREE := 0.5
+	
+	var count := 0
+	for x in range(MapWidth):
+		for y in range(MapHeight):
+			var pos := Vector2i(x, y)
+			var cell: CellData = tile_data.get(pos)
+			if cell == null:
+				continue
+			if not CHANCE.has(cell.tile_type):
+				continue
+			if cell.have_builds:
+				continue
+			
+			var moisture: float = (noise_m.get_noise_2d(x, y) + 1.0) * 0.5
+			moisture = clampf(moisture + moisture_bias, 0.0, 1.0)
+			
+			# влажность усиливает кусты/деревья, чуть ослабляет «голую» траву
+			var mult_tree: float = lerpf(0.4, 1.6, moisture)
+			var mult_bush: float = lerpf(0.5, 1.4, moisture)
+			var mult_grass: float = lerpf(1.2, 0.7, moisture)
+			
+			var chances: Dictionary = CHANCE[cell.tile_type]
+			var roll := rng.randf()
+			
+			# один тип на клетку: приоритет дерево → куст → трава
+			var kind := ""
+			if roll < chances["tree"] * mult_tree:
+				kind = "tree"
+			elif roll < chances["tree"] * mult_tree + chances["bush"] * mult_bush:
+				kind = "bush"
+			elif roll < chances["tree"] * mult_tree + chances["bush"] * mult_bush + chances["grass"] * mult_grass:
+				kind = "grass"
+			else:
+				continue
+			
+			if kind == "tree" and cell.fertility < MIN_FERTILITY_TREE:
+				continue
+			if kind == "bush" and cell.fertility < MIN_FERTILITY_BUSH:
+				continue
+			if kind == "grass" and cell.fertility < MIN_FERTILITY_GRASS:
+				continue
+			
+			_spawn_plant(pos, kind, rng)
+			_apply_plant_to_cell(pos, kind)
+			count += 1
+	
+	print("Plants spawned: ", count)
+
+func _spawn_plant(tile: Vector2i, kind: String, rng: RandomNumberGenerator) -> void:
+	var inst := PLANT_SCENE.instantiate()
+	plants_root.add_child(inst)
+	# центр тайла + лёгкий разброс
+	var jitter := Vector2(rng.randf_range(-4, 4), rng.randf_range(-4, 4))
+	inst.position = Vector2(tile) * TILE + Vector2(TILE * 0.5, TILE * 0.5) + jitter
+	
+	var trees: AnimatedSprite2D = inst.get_node("TreesTexture")
+	var plants: AnimatedSprite2D = inst.get_node("PlantsTexture")
+	
+	match kind:
+		"tree":
+			plants.visible = false
+			trees.visible = true
+			var anims := ["Oak_1", "Oak_2", "Maple_1"]
+			trees.play(anims[rng.randi() % anims.size()])
+		"bush":
+			trees.visible = false
+			plants.visible = true
+			plants.play(["Bush_1", "Bush_2"][rng.randi() % 2])
+		"grass":
+			trees.visible = false
+			plants.visible = true
+			plants.play(["Grass_1", "Grass_2"][rng.randi() % 2])
+
+func _apply_plant_to_cell(tile: Vector2i, kind: String) -> void:
+	var cell: CellData = tile_data.get(tile)
+	if cell == null:
+		return
+	
+	match kind:
+		"tree":
+			# скорость -0.1, строить нельзя
+			cell.walk_speed = maxf(cell.walk_speed - 0.1, 0.05)
+			cell.can_have_builds = false
+			# чтобы снос здания / логика base_* не вернула «можно строить» зря —
+			# дерево остаётся, пока не срубите (позже)
+			cell.have_plant = true
+			cell.plant_type = kind
+		"bush":
+			cell.walk_speed = maxf(cell.walk_speed - 0.1, 0.05)
+			# can_have_builds не трогаем
+			cell.have_plant = true
+			cell.plant_type = kind
+		"grass":
+			cell.have_plant = true
+			cell.plant_type = kind
+			  # ни на что не влияет
+
 func _input(event: InputEvent):
 	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed):
 		return
@@ -252,12 +377,17 @@ Position: {0}:
 		Can swim: {4}
 		- Swim speed: {5}
 		Fertility: {6}
-		Can have builds: {7}
-		- Have build: {8}
+		- Have plant: {7}
+		- Plant type: {8}
+		Can have builds: {9}
+		- Have build: {10}
+		- Build type: {11}
+		- Build tile type: {12}
 	__________
 ==========REGION INFO=========="
 .format([tile_pos, region_info.name, region_info.walk, region_info.walk_speed, region_info.swim, region_info.swim_speed, 
-region_info.fertility, region_info.can_have_builds, region_info.have_builds]))
+region_info.fertility, region_info.have_plant, region_info.plant_type, region_info.can_have_builds, region_info.have_builds,
+region_info.build_type, region_info.build_tile_type]))
 		
 	#Citizen info
 	if citizen_info_mode:
