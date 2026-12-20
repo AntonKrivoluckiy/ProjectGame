@@ -68,6 +68,41 @@ offset_right = 570.0
 offset_bottom = 400.0
 text = "75%"
 
+[node name="WealthOfDepositsText" type="Label" parent="Settings" unique_id=814389347]
+layout_mode = 0
+offset_left = 770.0
+offset_top = 100.0
+offset_right = 1170.0
+offset_bottom = 150.0
+theme_override_font_sizes/font_size = 30
+text = "Wealth of deposits: "
+horizontal_alignment = 1
+
+[node name="WealthSmall" type="Button" parent="Settings" unique_id=1015554365]
+layout_mode = 0
+offset_left = 770.0
+offset_top = 150.0
+offset_right = 903.0
+offset_bottom = 200.0
+text = "Small"
+
+[node name="WealthMedium" type="Button" parent="Settings" unique_id=459864339]
+layout_mode = 0
+offset_left = 903.0
+offset_top = 150.0
+offset_right = 1036.0
+offset_bottom = 200.0
+text = "Mediun
+"
+
+[node name="WealthHeight" type="Button" parent="Settings" unique_id=846830563]
+layout_mode = 0
+offset_left = 1036.0
+offset_top = 150.0
+offset_right = 1169.0
+offset_bottom = 200.0
+text = "Height"
+
 [node name="HumidityText" type="Label" parent="Settings" unique_id=1025180461]
 layout_mode = 0
 offset_left = 170.0

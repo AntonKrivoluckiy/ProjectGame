@@ -332,7 +332,7 @@ func _apply_plant_to_cell(tile: Vector2i, kind: String) -> void:
 
 
 const ORE_SCENE := preload("res://scenes/Ores.tscn")
-const BASE_ORE_AMOUNT := 10000
+var BASE_ORE_AMOUNT = MapGenSettings.wealth
 
 # шансы за клетку по биому
 const ORE_CHANCE := {

@@ -22,6 +22,10 @@ extends Panel
 @onready var Population50: Button = $Population50
 @onready var Population75: Button = $Population75
 
+@onready var WealthSmal: Button = $WealthSmall
+@onready var WealthMediun: Button = $WealthMedium
+@onready var WealthHeight: Button = $WealthHeight
+
 @onready var Start: Button = $StartButton
 @onready var Back: Button = $BackButton
 
@@ -29,17 +33,20 @@ var _height_buttons: Array[Button] = []
 var _humidity_buttons: Array[Button] = []
 var _rivers_buttons: Array[Button] = []
 var _population_buttons: Array[Button] = []
+var _wealth_buttons: Array[Button] = []
 
 func _ready() -> void:
 	_height_buttons = [Height0, Height25, Height50, Height75]
 	_humidity_buttons = [Humidity0, Humidity25, Humidity50, Humidity75]
 	_rivers_buttons = [Rives0, Rives25, Rives50, Rives75]
 	_population_buttons = [Population0, Population25, Population50, Population75]
+	_wealth_buttons = [WealthSmal, WealthMediun, WealthHeight]
 	
 	_connect_level_buttons(_height_buttons, _on_height)
 	_connect_level_buttons(_humidity_buttons, _on_humidity)
 	_connect_level_buttons(_rivers_buttons, _on_rivers)
 	_connect_level_buttons(_population_buttons, _on_population)
+	_connect_level_buttons(_wealth_buttons, _on_wealth)
 	
 	Start.pressed.connect(_on_start)
 	Back.pressed.connect(_on_back)
@@ -49,6 +56,7 @@ func _ready() -> void:
 	_highlight(_humidity_buttons, 2)
 	_highlight(_rivers_buttons, 2)
 	_highlight(_population_buttons, 2)
+	_highlight(_wealth_buttons, 1)
 
 func _connect_level_buttons(buttons: Array[Button], handler: Callable) -> void:
 	for i in buttons.size():
@@ -75,6 +83,15 @@ func _on_population(index: int) -> void:
 	MapGenSettings.population_level = _level_from_index(index)
 	_highlight(_population_buttons, index)
 	# заглушка
+
+func _on_wealth(index: int) -> void:
+	if index == 0:
+		MapGenSettings.wealth = 2000
+	elif index == 1:
+		MapGenSettings.wealth = 10000
+	elif index == 2:
+		MapGenSettings.wealth = 20000
+	_highlight(_wealth_buttons, index)
 
 func _highlight(buttons: Array[Button], active: int) -> void:
 	for i in buttons.size():

@@ -8,6 +8,7 @@ var height_level: float = 0.5
 var humidity_level: float = 0.5
 var rivers_level: float = 0.5      # заглушка
 var population_level: float = 0.5  # заглушка
+var wealth: int = 10000
 
 func set_seed_from_text(text: String) -> void:
 	text = text.strip_edges()
