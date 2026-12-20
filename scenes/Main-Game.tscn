@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://ccla3lnviq77g" path="res://Citizens/CitizenRender.gd" id="11_n3y8f"]
 [ext_resource type="PackedScene" uid="uid://boisln0ptlig5" path="res://scenes/Plants.tscn" id="12_hs4ij"]
 [ext_resource type="PackedScene" uid="uid://ci5vtatkxej31" path="res://scenes/Ores.tscn" id="13_2lmq3"]
+[ext_resource type="Script" uid="uid://doxqij1irrxgv" path="res://Scripts/MapInspect.gd" id="14_stese"]
 
 [node name="Main-Game" type="Node2D" unique_id=8242718]
 script = ExtResource("1_t6e36")
@@ -56,6 +57,9 @@ script = ExtResource("8_t414d")
 [node name="OresRoot" type="Node2D" parent="MapGenerator" unique_id=1093613850]
 
 [node name="Ores" parent="MapGenerator/OresRoot" unique_id=1356960528 instance=ExtResource("13_2lmq3")]
+
+[node name="MapInspect" type="Node2D" parent="." unique_id=2083863106]
+script = ExtResource("14_stese")
 
 [node name="Buildings" parent="." unique_id=625797992 instance=ExtResource("10_mkgaw")]
 

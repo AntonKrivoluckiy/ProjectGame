@@ -22,7 +22,7 @@ func _on_command_submitted(command: String) -> void:
 	command_line.text = ""
 	await get_tree().process_frame
 	command_line.grab_focus()
-
+	
 func execute_command(command: String) -> void:
 	var cam_pos = TileDatabase.CameraPosition()
 	
@@ -32,7 +32,7 @@ func execute_command(command: String) -> void:
 	
 	var cmd = parts[0].to_lower()
 	
-	var map_gen = get_tree().root.find_child("MapGenerator", true, false)
+	var inspect = get_tree().root.find_child("MapInspect", true, false)
 	
 	match cmd:
 		#HELP
@@ -71,9 +71,9 @@ func execute_command(command: String) -> void:
 		
 		# REGION
 		"/region_info":
-			map_gen.region_info_mode = not map_gen.region_info_mode
-			map_gen.citizen_info_mode = false
-			if map_gen.region_info_mode:
+			inspect.region_info_mode = not inspect.region_info_mode
+			inspect.citizen_info_mode = false
+			if inspect.region_info_mode:
 				add_message("Region info mode ON. Klick a tile to get info")
 			else:
 				add_message("Region info mode OFF")
@@ -119,9 +119,9 @@ func execute_command(command: String) -> void:
 				
 		# ENTITY INFO
 		"/citizen_info":
-			map_gen.citizen_info_mode = not map_gen.citizen_info_mode
-			map_gen.region_info_mode = false
-			if map_gen.citizen_info_mode:
+			inspect.region_info_mode = false
+			inspect.citizen_info_mode = not inspect.citizen_info_mode
+			if inspect.citizen_info_mode:
 				add_message("Citizen info on. Klick a citizen to get info")
 			else:
 				add_message("Citizen info mode off")

@@ -15,7 +15,7 @@ var have_plant: bool = false
 var plant_type: String = "no plant"
 
 var have_ore: bool = false
-var ore_type: String = ""      # "", "stone", "iron", "gold"
+var ore_type: String = "no ore"      # "", "stone", "iron", "gold"
 var ore_amount: int = 0        # богатство залежи
 
 var swim: bool = false

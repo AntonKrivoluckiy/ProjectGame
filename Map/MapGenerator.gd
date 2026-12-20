@@ -187,9 +187,6 @@ func _atlas_for_type(cell_type: int) -> Vector2i:
 		_:
 			return Vector2i(6, 0)
 
-var region_info_mode = false
-var citizen_info_mode = false
-
 func _is_pointer_over_blocking_ui() -> bool:
 	var hovered = get_viewport().gui_get_hovered_control()
 	if hovered == null:
@@ -469,48 +466,3 @@ func _input(event: InputEvent):
 	# Console
 	if console and not console.visible:
 		return
-	
-	#Region info
-	if region_info_mode:
-		# Проверяем, что координаты в пределах карты
-		if tile_pos.x >= 0 and tile_pos.x < MapHeight and tile_pos.y >= 0 and tile_pos.y < MapWidth:
-			var region_info = tile_data[tile_pos]
-			
-			Console.add_message(
-"
-==========REGION INFO==========
-Position: {0}:
-	__________
-	Biom type: {1}
-		Can walk: {2}
-		- Walk speed: {3}
-		Can swim: {4}
-		- Swim speed: {5}
-		Fertility: {6}
-		- Have plant: {7}
-		- Plant type: {8}
-		Can have builds: {9}
-		- Have build: {10}
-		- Build type: {11}
-		- Build tile type: {12}
-	__________
-==========REGION INFO=========="
-.format([tile_pos, region_info.name, region_info.walk, region_info.walk_speed, region_info.swim, region_info.swim_speed, 
-region_info.fertility, region_info.have_plant, region_info.plant_type, region_info.can_have_builds, region_info.have_builds,
-region_info.build_type, region_info.build_tile_type]))
-		
-	#Citizen info
-	if citizen_info_mode:
-		var citizen = PopManager.find_citizen_at_tile(tile_pos)
-		if citizen:
-			Console.add_message(
-"
-==========CITIZEN INFO==========
-Citizen id {0}:
-Citizen Gender: {1}
-	Citizen Name: {2}
-Position: {3}
-Health: {4}
-Hunger: {5}
-==========CITIZEN INFO=========="
-.format([citizen.id, citizen.gender, citizen.name, citizen.position, citizen.health, citizen.hunger]))
