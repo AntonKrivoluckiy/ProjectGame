@@ -52,9 +52,19 @@ func execute_command(command: String) -> void:
 - entity info - Entity DEBUG
 	/citizen_info - Displaying information abouut the citizen
 - add - add resources
-	/add food <num> - Add <num> of food>
+	/add food <num> - Add <num> of food
+	/add wood <num> - Add <num> of wood
+	/add wood_boards <num> - Add <num> of wood boards
+	/add stone <num> - Add <num> of stone
+	/add iron_ore <num> - Add <num> of iron ore
+	/add gold_ore <num> - Add <num> of iron ore
 - del - delete resources
-	/ del food <num> - Delete <num> of food"
+	/del food <num> - Delete <num> of food
+	/del wood <num> - Delete <num> of wood
+	/del wood_boards <num> - Delete <num> of wood boards
+	/del stone <num> - Delete <num> of stone
+	/del iron_ore <num> - Delete <num> of iron ore
+	/del gold_ore <num> - Delete <num> of iron ore"
 		)
 		
 		#CONSOLE
@@ -130,39 +140,87 @@ func execute_command(command: String) -> void:
 		"/add":
 			if parts.size() > 1:
 				if parts[1] == "food" and parts[2].is_valid_int():
-					var add_food = int (parts[2])
-					ResourcesManager.food += add_food
-					add_message("Added " + str(add_food) + " food")
-				if parts[1] == "wood" and parts[2].is_valid_int():
-					var add_wood = int (parts[2])
-					ResourcesManager.wood += add_wood
-					add_message("Added " + str(add_wood) + " wood")
+					var add = int(parts[2])
+					ResourcesManager.food += add
+					add_message("add " + str(add) + " food")
+				elif parts[1] == "wood" and parts[2].is_valid_int():
+					var add = int(parts[2])
+					ResourcesManager.wood += add
+					add_message("add " + str(add) + " wood")
+				elif parts[1] == "wood_boards" and parts[2].is_valid_int():
+					var add = int(parts[2])
+					ResourcesManager.wood_boards += add
+					add_message("add " + str(add) + " wood boards")
+				elif parts[1] == "stone" and parts[2].is_valid_int():
+					var add = int(parts[2])
+					ResourcesManager.stone += add
+					add_message("add " + str(add) + " stone")
+				elif parts[1] == "iron_ore" and parts[2].is_valid_int():
+					var add = int(parts[2])
+					ResourcesManager.iron_ore += add
+					add_message("add " + str(add) + " iron ore")
+				elif parts[1] == "gold_ore" and parts[2].is_valid_int():
+					var add = int(parts[2])
+					ResourcesManager.gold_ore += add
+					add_message("add " + str(add) + " gold ore")
 				
 				else:
-					add_message("Try Ussage: /add [food, wood] <num>")
+					add_message("Try Ussage: /add [food, wood, wood_boards, stone, iron_ore, gold_ore] <num>")
 		
 		# DEL RESOURCES
 		"/del":
 			if parts.size() > 1:
 				if parts[1] == "food" and parts[2].is_valid_int():
-					var del_food = int(parts[2])
-					if del_food == -1:
+					var del = int(parts[2])
+					if del == -1:
 						ResourcesManager.food = 0
 						add_message("Deleted all food")
 					else:
-						ResourcesManager.food = max(0, ResourcesManager.food - del_food)
-						add_message("Deleted " + str(del_food) + " food")
-				if parts[1] == "wood" and parts[2].is_valid_int():
-					var del_food = int(parts[2])
-					if del_food == -1:
-						ResourcesManager.food = 0
+						ResourcesManager.food = max(0, ResourcesManager.food - del)
+						add_message("Deleted " + str(del) + " food")
+				elif parts[1] == "wood" and parts[2].is_valid_int():
+					var del = int(parts[2])
+					if del == -1:
+						ResourcesManager.wood = 0
 						add_message("Deleted all wood")
 					else:
-						ResourcesManager.food = max(0, ResourcesManager.food - del_food)
-						add_message("Deleted " + str(del_food) + " wood")
+						ResourcesManager.wood = max(0, ResourcesManager.wood - del)
+						add_message("Deleted " + str(del) + " wood")
+				elif parts[1] == "wood_boards" and parts[2].is_valid_int():
+					var del = int(parts[2])
+					if del == -1:
+						ResourcesManager.wood_boards = 0
+						add_message("Deleted all wood boards")
+					else:
+						ResourcesManager.wood_boards = max(0, ResourcesManager.wood_boards - del)
+						add_message("Deleted " + str(del) + " wood boards")
+				elif parts[1] == "stone" and parts[2].is_valid_int():
+					var del = int(parts[2])
+					if del == -1:
+						ResourcesManager.stone = 0
+						add_message("Deleted all stone")
+					else:
+						ResourcesManager.stone = max(0, ResourcesManager.stone - del)
+						add_message("Deleted " + str(del) + " stone")
+				elif parts[1] == "iron_ore" and parts[2].is_valid_int():
+					var del = int(parts[2])
+					if del == -1:
+						ResourcesManager.iron_ore = 0
+						add_message("Deleted all iron_ore")
+					else:
+						ResourcesManager.iron_ore = max(0, ResourcesManager.iron_ore - del)
+						add_message("Deleted " + str(del) + " iron ore")
+				elif parts[1] == "gold_ore" and parts[2].is_valid_int():
+					var del = int(parts[2])
+					if del == -1:
+						ResourcesManager.gold_ore = 0
+						add_message("Deleted all gold ore")
+					else:
+						ResourcesManager.gold_ore = max(0, ResourcesManager.gold_ore - del)
+						add_message("Deleted " + str(del) + " gold ore")
 				
 				else:
-					add_message("Try Ussage: /del [food, wood] <num>")
+					add_message("Try Ussage: /del [food, wood, wood_boards, stone, iron_ore, gold_ore] <num>")
 		
 		_:
 			add_message("Unknown kommand: " + cmd + ". Ussage /help")
