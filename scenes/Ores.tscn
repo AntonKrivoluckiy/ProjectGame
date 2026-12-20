@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://ci5vtatkxej31"]
+
+[ext_resource type="Texture2D" uid="uid://c0dcew202t7lj" path="res://Textures/Gold_vein.png" id="1_l00ia"]
+[ext_resource type="Texture2D" uid="uid://c1n1mrcrwapoa" path="res://Textures/Iron_vein.png" id="2_wfylb"]
+[ext_resource type="Texture2D" uid="uid://h3y53aikc7xl" path="res://Textures/Stone_vein.png" id="3_fy14x"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_usgnq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_l00ia")
+}],
+"loop": 1,
+"name": &"Gold",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_wfylb")
+}],
+"loop": 1,
+"name": &"Iron",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_fy14x")
+}],
+"loop": 1,
+"name": &"Stone",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ytxnp"]
+radius = 14.0
+
+[node name="Ores" type="Area2D" unique_id=1356960528]
+
+[node name="OreTexture" type="AnimatedSprite2D" parent="." unique_id=695675203]
+scale = Vector2(0.25000003, 0.25000003)
+sprite_frames = SubResource("SpriteFrames_usgnq")
+animation = &"Gold"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1633401160]
+shape = SubResource("CircleShape2D_ytxnp")
+disabled = true

@@ -218,25 +218,25 @@ func _mark_cells_occupied(blueprint_id: String, origin: Vector2i, occupied: bool
 					map_cell.walk_speed = 0.0
 					
 					map_cell.build_type = blueprint_id
-					map_cell.buil_tile_type = "wall"
+					map_cell.build_tile_type = "wall"
 				"door":
 					map_cell.walk = true
 					# walk_speed можно не трогать
 					
 					map_cell.build_type = blueprint_id
-					map_cell.buil_tile_type = "door"
+					map_cell.build_tile_type = "door"
 				"floor":
 					map_cell.walk = true
 					map_cell.walk_speed = 1.0
 					
 					map_cell.build_type = blueprint_id
-					map_cell.buil_tile_type = "floor"
+					map_cell.build_tile_type = "floor"
 				"field":
 					map_cell.walk = true
 					map_cell.walk_speed = 0.4
 					
 					map_cell.build_type = bp
-					map_cell.buil_tile_type = "field"
+					map_cell.build_tile_type = "field"
 		else:
 			map_cell.have_builds = false
 			map_cell.walk = map_cell.base_walk

@@ -14,6 +14,10 @@ var fertility: float = 0.0
 var have_plant: bool = false
 var plant_type: String = "no plant"
 
+var have_ore: bool = false
+var ore_type: String = ""      # "", "stone", "iron", "gold"
+var ore_amount: int = 0        # богатство залежи
+
 var swim: bool = false
 var swim_speed: float = 0.0
 

@@ -57,8 +57,9 @@ func GenerateRegionMap() -> void:
 	
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
-	if world_seed == 0:
-		world_seed = rng.randi()
+	# пока так, чтобы карта всегда была одинаковой
+	#if world_seed == 0: 
+		#world_seed = rng.randi()
 	
 	var noise_h := _make_noise(world_seed, height_frequency)
 	var noise_m := _make_noise(world_seed + 1, moisture_frequency)
@@ -108,6 +109,7 @@ func GenerateRegionMap() -> void:
 	
 	TileDatabase.SetMapData(tile_data, MapWidth, MapHeight)
 	GeneratePlants()
+	GenerateOres()
 	camera.update_bounds(MapWidth, MapHeight, TileSize)
 
 func _make_noise(seed_value: int, frequency: float) -> FastNoiseLite:
@@ -328,6 +330,114 @@ func _apply_plant_to_cell(tile: Vector2i, kind: String) -> void:
 			cell.plant_type = kind
 			  # ни на что не влияет
 
+
+const ORE_SCENE := preload("res://scenes/Ores.tscn")
+const BASE_ORE_AMOUNT := 10000
+
+# шансы за клетку по биому
+const ORE_CHANCE := {
+	TileDatabase.TileType.Hills: {
+		"stone": 0.012,   # было ~0.06
+		"iron":  0.001,
+		"gold":  0.0003,
+	},
+	TileDatabase.TileType.Mountain: {
+		"stone": 0.008,
+		"iron":  0.004,   # было ~0.025
+		"gold":  0.0012,
+	},
+	TileDatabase.TileType.Snowmountain: {
+		"stone": 0.0006,
+		"iron":  0.0003,
+		"gold":  0.001,  # золото чуть чаще на самых высоких пиках
+	},
+}
+
+@onready var ores_root: Node2D = $OresRoot  # создай ноду рядом с PlantsRoot
+
+const MIN_ORE_DISTANCE := 30
+
+func GenerateOres() -> void:
+	for c in ores_root.get_children():
+		c.queue_free()
+	
+	var rng := RandomNumberGenerator.new()
+	rng.seed = world_seed + 77
+	
+	var placed: Array[Vector2i] = []  # тайлы уже с рудой
+	var count := 0
+	
+	for x in range(MapWidth):
+		for y in range(MapHeight):
+			var pos := Vector2i(x, y)
+			var cell: CellData = tile_data.get(pos)
+			if cell == null:
+				continue
+			if not ORE_CHANCE.has(cell.tile_type):
+				continue
+			if cell.have_plant and cell.plant_type == "tree":
+				continue
+			
+			# --- минимум 30 клеток от любой другой жилы ---
+			if _too_close_to_ore(pos, placed, MIN_ORE_DISTANCE):
+				continue
+			
+			var chances: Dictionary = ORE_CHANCE[cell.tile_type]
+			var roll := rng.randf()
+			
+			var kind := ""
+			var acc := 0.0
+			for ore_name in ["gold", "iron", "stone"]:
+				acc += chances.get(ore_name, 0.0)
+				if roll < acc:
+					kind = ore_name
+					break
+			if kind == "":
+				continue
+			
+			_spawn_ore(pos, kind, rng)
+			_apply_ore_to_cell(pos, kind, rng)
+			placed.append(pos)
+			count += 1
+	
+	print("Ores spawned: ", count)
+
+func _too_close_to_ore(pos: Vector2i, placed: Array[Vector2i], min_dist: int) -> bool:
+	var min_d2 := min_dist * min_dist  # сравниваем квадраты, без sqrt
+	for other in placed:
+		var dx := pos.x - other.x
+		var dy := pos.y - other.y
+		if dx * dx + dy * dy < min_d2:
+			return true
+	return false
+
+func _spawn_ore(tile: Vector2i, kind: String, rng: RandomNumberGenerator) -> void:
+	var inst := ORE_SCENE.instantiate()
+	ores_root.add_child(inst)
+	var jitter := Vector2(rng.randf_range(-3, 3), rng.randf_range(-3, 3))
+	inst.position = Vector2(tile) * TILE + Vector2(TILE * 0.5, TILE * 0.5) + jitter
+	
+	var sprite: AnimatedSprite2D = inst.get_node("OreTexture")
+	match kind:
+		"stone":
+			sprite.play("Stone")
+		"iron":
+			sprite.play("Iron")
+		"gold":
+			sprite.play("Gold")
+
+func _apply_ore_to_cell(tile: Vector2i, kind: String, rng: RandomNumberGenerator) -> void:
+	var cell: CellData = tile_data.get(tile)
+	if cell == null:
+		return
+	cell.have_ore = true
+	cell.ore_type = kind
+	cell.can_have_builds = false
+	# небольшое колебание богатства ±20%
+	var factor := rng.randf_range(0.8, 1.2)
+	cell.ore_amount = int(BASE_ORE_AMOUNT * factor)
+
+#
 func _input(event: InputEvent):
 	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed):
 		return

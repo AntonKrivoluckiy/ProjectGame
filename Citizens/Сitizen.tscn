@@ -38,3 +38,4 @@ animation = &"Allive"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1132515033]
 shape = SubResource("CapsuleShape2D_usgnq")
+disabled = true
