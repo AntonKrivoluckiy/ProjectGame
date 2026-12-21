@@ -56,12 +56,10 @@ script = ExtResource("8_t414d")
 [node name="ResourcesUI" parent="MapGenerator/Resources" unique_id=1356875824 instance=ExtResource("9_w6rw3")]
 
 [node name="PlantsRoot" type="Node2D" parent="MapGenerator" unique_id=241070393]
-visible = false
 
 [node name="Plants" parent="MapGenerator/PlantsRoot" unique_id=630905407 instance=ExtResource("12_hs4ij")]
 
 [node name="OresRoot" type="Node2D" parent="MapGenerator" unique_id=1093613850]
-visible = false
 
 [node name="Ores" parent="MapGenerator/OresRoot" unique_id=1356960528 instance=ExtResource("13_2lmq3")]
 

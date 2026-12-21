@@ -23,6 +23,7 @@ TileDatabase="*uid://dybu8egrepuw5"
 ResourcesManager="*uid://diyreuwoggm6i"
 BuildManager="*uid://e2s5siigc37e"
 MapGenSettings="*uid://c1tima0dstuct"
+TimeManager="*uid://cktdpdcdaa4vr"
 
 [display]
 

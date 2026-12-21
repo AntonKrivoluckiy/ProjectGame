@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://qltwuyhqgjxp"]
 
 [ext_resource type="Texture2D" uid="uid://bsplsgcu1pqcg" path="res://Textures/TimeButtons/PauseButton_unpressed.png" id="1_3nd61"]
+[ext_resource type="Script" uid="uid://7tndqqhjk285" path="res://scenes/TimeControl.gd" id="1_ccxpa"]
 [ext_resource type="Texture2D" uid="uid://ga2nuwq66gvx" path="res://Textures/TimeButtons/TimeButton1_unpressed.png" id="1_gu2ya"]
 [ext_resource type="Texture2D" uid="uid://5xb5b0enqd78" path="res://Textures/TimeButtons/PauseButton_pressed.png" id="1_ylk0k"]
 [ext_resource type="Texture2D" uid="uid://c6iicrbffwssd" path="res://Textures/TimeButtons/TimeButton1_pressed.png" id="2_tildb"]
@@ -20,6 +21,7 @@ offset_left = -400.0
 offset_top = -130.0
 grow_horizontal = 0
 grow_vertical = 0
+script = ExtResource("1_ccxpa")
 
 [node name="Time" type="Label" parent="." unique_id=1133706209]
 layout_mode = 1

@@ -34,6 +34,8 @@ func execute_command(command: String) -> void:
 	
 	var inspect = get_tree().root.find_child("MapInspect", true, false)
 	
+	var speed_mode = false
+	
 	match cmd:
 		#HELP
 		"/help":
@@ -64,7 +66,10 @@ func execute_command(command: String) -> void:
 	/del wood_boards <num> - Delete <num> of wood boards
 	/del stone <num> - Delete <num> of stone
 	/del iron_ore <num> - Delete <num> of iron ore
-	/del gold_ore <num> - Delete <num> of iron ore"
+	/del gold_ore <num> - Delete <num> of iron ore
+- game - command in game
+	/speed_mode - game speed x10
+	/extra_speed - game speed x120"
 		)
 		
 		#CONSOLE
@@ -221,6 +226,12 @@ func execute_command(command: String) -> void:
 				
 				else:
 					add_message("Try Ussage: /del [food, wood, wood_boards, stone, iron_ore, gold_ore] <num>")
+		
+		# GAME SPEED
+		"/speed_mode":
+			TimeManager.set_speed(10.0)
+		"/extra_speed":
+			TimeManager.set_speed(120.0)
 		
 		_:
 			add_message("Unknown kommand: " + cmd + ". Ussage /help")
