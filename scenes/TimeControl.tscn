@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://qltwuyhqgjxp"]
 
+[ext_resource type="Texture2D" uid="uid://bsplsgcu1pqcg" path="res://Textures/TimeButtons/PauseButton_unpressed.png" id="1_3nd61"]
+[ext_resource type="Texture2D" uid="uid://ga2nuwq66gvx" path="res://Textures/TimeButtons/TimeButton1_unpressed.png" id="1_gu2ya"]
+[ext_resource type="Texture2D" uid="uid://5xb5b0enqd78" path="res://Textures/TimeButtons/PauseButton_pressed.png" id="1_ylk0k"]
 [ext_resource type="Texture2D" uid="uid://c6iicrbffwssd" path="res://Textures/TimeButtons/TimeButton1_pressed.png" id="2_tildb"]
 [ext_resource type="Texture2D" uid="uid://bf5ompte5udso" path="res://Textures/TimeButtons/TimeButton2_pressed.png" id="2_ylk0k"]
 [ext_resource type="Texture2D" uid="uid://c3x86hilj0x4l" path="res://Textures/TimeButtons/TimeButton3_pressed.png" id="3_3nd61"]
+[ext_resource type="Texture2D" uid="uid://cc0pt1ytdcuwg" path="res://Textures/TimeButtons/TimeButton2_unpressed.png" id="5_57kh3"]
+[ext_resource type="Texture2D" uid="uid://b40v2rekmwjdb" path="res://Textures/TimeButtons/TimeButton3_unpressed.png" id="7_ccxpa"]
 
 [node name="TimeControl" type="Panel" unique_id=380062558]
 self_modulate = Color(1, 1, 1, 0.49411765)
@@ -11,7 +16,7 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -300.0
+offset_left = -400.0
 offset_top = -130.0
 grow_horizontal = 0
 grow_vertical = 0
@@ -27,44 +32,53 @@ text = "00:00"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Speed_x1" type="TextureButton" parent="." unique_id=1074842048]
+[node name="Pause" type="TextureButton" parent="." unique_id=1074842048]
 layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 2.0
-offset_top = -66.0
-offset_right = 66.0
-offset_bottom = -2.0
+anchors_preset = -1
+anchor_left = 0.005
+anchor_top = 0.4923077
+anchor_right = 0.165
+anchor_bottom = 0.9846154
 grow_vertical = 0
-texture_normal = ExtResource("2_tildb")
+texture_normal = ExtResource("1_3nd61")
+texture_pressed = ExtResource("1_ylk0k")
+metadata/_edit_use_anchors_ = true
+
+[node name="Speed_x1" type="TextureButton" parent="." unique_id=160621911]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.22500011
+anchor_top = 0.4923077
+anchor_right = 0.3850001
+anchor_bottom = 0.9846154
+offset_right = -1.5258789e-05
+grow_vertical = 0
+texture_normal = ExtResource("1_gu2ya")
+texture_pressed = ExtResource("2_tildb")
+metadata/_edit_use_anchors_ = true
 
 [node name="Speed_x2" type="TextureButton" parent="." unique_id=2064441545]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -80.0
-offset_top = -66.0
-offset_right = 16.0
-offset_bottom = -2.0
+anchors_preset = -1
+anchor_left = 0.40999994
+anchor_top = 0.4923077
+anchor_right = 0.6499999
+anchor_bottom = 0.9846154
 grow_horizontal = 2
 grow_vertical = 0
-texture_normal = ExtResource("2_ylk0k")
+texture_normal = ExtResource("5_57kh3")
+texture_pressed = ExtResource("2_ylk0k")
+metadata/_edit_use_anchors_ = true
 
 [node name="Speed_x4" type="TextureButton" parent="." unique_id=607153321]
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -130.0
-offset_top = -66.0
-offset_right = -2.0
-offset_bottom = -2.0
+anchors_preset = -1
+anchor_left = 0.67500013
+anchor_top = 0.4923077
+anchor_right = 0.9950001
+anchor_bottom = 0.9846154
 grow_horizontal = 0
 grow_vertical = 0
-texture_normal = ExtResource("3_3nd61")
+texture_normal = ExtResource("7_ccxpa")
+texture_pressed = ExtResource("3_3nd61")
+metadata/_edit_use_anchors_ = true

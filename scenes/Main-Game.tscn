@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://b6cu4gwcv365y" path="res://Scripts/GameMenu_script.gd" id="4_2lmq3"]
 [ext_resource type="PackedScene" uid="uid://hu2bwcbrnrna" path="res://scenes/GameMenu.tscn" id="4_6vtbp"]
 [ext_resource type="PackedScene" uid="uid://bw5qa5jmcutk0" path="res://scenes/BuildMenuUI.tscn" id="4_hs4ij"]
+[ext_resource type="PackedScene" uid="uid://qltwuyhqgjxp" path="res://scenes/TimeControl.tscn" id="4_i0p21"]
 [ext_resource type="PackedScene" uid="uid://d23dxtcw7u3qb" path="res://console/ConsoleUI.tscn" id="5_2lmq3"]
 [ext_resource type="Script" path="res://Scripts/DebugUI.gd" id="6_stese"]
 [ext_resource type="PackedScene" uid="uid://ckvn18umuyeuo" path="res://scenes/DebugUI.tscn" id="7_i0p21"]
@@ -23,8 +24,12 @@ script = ExtResource("1_t6e36")
 [node name="MapGenerator" parent="." unique_id=1302092449 instance=ExtResource("2_t6e36")]
 
 [node name="Camera2D" type="Camera2D" parent="MapGenerator" unique_id=1469881350]
-position = Vector2(1000, 746)
+position = Vector2(1000, 750)
 script = ExtResource("3_6vtbp")
+
+[node name="Time" type="CanvasLayer" parent="MapGenerator" unique_id=1986582550]
+
+[node name="TimeControl" parent="MapGenerator/Time" unique_id=380062558 instance=ExtResource("4_i0p21")]
 
 [node name="GameMenu" type="CanvasLayer" parent="MapGenerator" unique_id=1178431837]
 script = ExtResource("4_2lmq3")
@@ -38,7 +43,7 @@ script = ExtResource("4_2lmq3")
 [node name="Console" type="CanvasLayer" parent="MapGenerator" unique_id=1977292062]
 
 [node name="ConsoleUI" parent="MapGenerator/Console" unique_id=1239430367 instance=ExtResource("5_2lmq3")]
-offset_bottom = -10.0
+offset_bottom = -4.0
 
 [node name="Debug" type="CanvasLayer" parent="MapGenerator" unique_id=1457225706]
 script = ExtResource("6_stese")
@@ -51,10 +56,12 @@ script = ExtResource("8_t414d")
 [node name="ResourcesUI" parent="MapGenerator/Resources" unique_id=1356875824 instance=ExtResource("9_w6rw3")]
 
 [node name="PlantsRoot" type="Node2D" parent="MapGenerator" unique_id=241070393]
+visible = false
 
 [node name="Plants" parent="MapGenerator/PlantsRoot" unique_id=630905407 instance=ExtResource("12_hs4ij")]
 
 [node name="OresRoot" type="Node2D" parent="MapGenerator" unique_id=1093613850]
+visible = false
 
 [node name="Ores" parent="MapGenerator/OresRoot" unique_id=1356960528 instance=ExtResource("13_2lmq3")]
 
