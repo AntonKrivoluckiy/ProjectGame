@@ -43,7 +43,7 @@ func _register_default_blueprints() -> void:
 	# заглушка house 2x2: пол + стены по краю + дверь
 	#var hut = Blueprint.new("house", "simple_hut", "dwelling")
 	var hut = Blueprint.new("house", "simple_hut")
-	hut.cost_wood_boards = 20
+	hut.costs = {"wood_boards": 15}
 	# floor
 	hut.add_cell(Vector2i(1, 1), "floor")
 	hut.add_cell(Vector2i(1, 2), "floor")
@@ -66,7 +66,7 @@ func _register_default_blueprints() -> void:
 	# заглушка farm 2х2: 4 поля
 	#var farm = Blueprint.new("farm", "simple_farm", "farmers")
 	var farm = Blueprint.new("farm", "simple_farm")
-	farm.cost_wood = 10
+	farm.costs = {"wood": 10}
 	farm.production_interval = 60.0
 	farm.outputs = {"food": 5}
 	farm.inputs = {}
@@ -77,7 +77,7 @@ func _register_default_blueprints() -> void:
 	
 	# заглушка mill 3x4: стены по краю + дверь
 	var mill = Blueprint.new("factory", "simple_mill")
-	mill.cost_wood = 10
+	mill.costs = {"wood_boards": 10}
 	mill.production_interval = 60.0
 	mill.inputs = {"wood": 1}
 	mill.outputs = {"wood_boards": 4}
@@ -99,7 +99,7 @@ func _register_default_blueprints() -> void:
 	
 	# заглушка lumberjack_camp 3х3: пару заборчиков по краям
 	var lumberjack_camp = Blueprint.new("extractor", "simple_lumberjack_camp")
-	lumberjack_camp.cost_wood = 5
+	lumberjack_camp.costs = {"wood": 5}
 	lumberjack_camp.production_interval = 60.0
 	lumberjack_camp.inputs = {}
 	lumberjack_camp.outputs = {"wood": 2}
@@ -224,20 +224,17 @@ func TryPlaceBuilding(blueprint_id: String, origin: Vector2i) -> int:
 	if bp == null:
 		return -1
 	
-	if ResourcesManager.wood < bp.cost_wood:
-		return -1   # или сообщение в консоль
-	
-	# 2) можно ли по клеткам
+	if not ResourcesManager.has_amounts(bp.costs):
+		return -1
+		
 	if not CanPlaceBuilding(blueprint_id, origin):
 		return -1
 	
-	# 3) создаём
 	var id = CreateBuilding(blueprint_id, origin)
 	if id < 0:
 		return -1
 	
-	# 4) списываем только после успеха
-	ResourcesManager.wood -= bp.cost_wood
+	ResourcesManager.spend(bp.costs)
 	_mark_cells_occupied(blueprint_id, origin, true)
 	return id
 
@@ -290,7 +287,13 @@ func _mark_cells_occupied(blueprint_id: String, origin: Vector2i, occupied: bool
 			map_cell.have_builds = false
 			map_cell.walk = map_cell.base_walk
 			map_cell.walk_speed = map_cell.base_walk_speed
-			
+
+func _refund_costs(bp: Blueprint) -> void:
+	for res in bp.costs:
+		var half: int = int(bp.costs[res] * 0.5)
+		if half > 0:
+			ResourcesManager.add_amount(res, half)
+
 func TryDemolishAt(tile: Vector2i) -> bool:
 	var b = GetBuildingAtTile(tile)
 	if b == null:
@@ -308,8 +311,7 @@ func TryDemolishAt(tile: Vector2i) -> bool:
 	_mark_cells_occupied(blueprint_id, origin, false)
 	
 	# 2) возврат 50% (целочисленно)
-	var refund_wood = int(bp.cost_wood * 0.5)  # 20 → 10, 10 → 5
-	ResourcesManager.wood += refund_wood
+	_refund_costs(bp)
 	# если появятся cost_food — так же
 	
 	# 3) убрать из словаря + сигнал для render

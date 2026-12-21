@@ -6,8 +6,7 @@ var name: String = ""
 #var building_type_id: String = "dwelling"
 var cells: Array[BlueprintCell] = []
 
-var cost_wood: int = 0
-var cost_wood_boards: int = 0
+var costs = {}
 
 var production_interval: float = 0.0 # ничего не производит
 
