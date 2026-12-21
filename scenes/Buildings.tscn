@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bdgcrtufp0u3p"]
 
-[ext_resource type="Script" uid="uid://bnj2gya5ruygv" path="res://Scripts/BuildRender.gd" id="1_qv5jp"]
+[ext_resource type="Script" uid="uid://bnj2gya5ruygv" path="res://Buildings/BuildRender.gd" id="1_qv5jp"]
 [ext_resource type="Texture2D" uid="uid://bwx54657gu3ak" path="res://Textures/BuildingItems.png" id="1_xbrst"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qv5jp"]

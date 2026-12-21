@@ -4,53 +4,46 @@ var buildings: Dictionary = {}
 var next_id: int = 0
 
 var blueprints: Dictionary = {}
-var building_types: Dictionary = {}
 
 signal building_created(building_id: int)
 signal building_remowed(building_id: int)
 
 func _ready() -> void:
-	_register_types()
 	_register_default_blueprints()
 	
 func _process(delta: float) -> void:
 	UpdateProduction(delta)
 	
-func UpdateProduction(delta):
+func UpdateProduction(delta: float) -> void:
 	for b in buildings.values():
 		var bp: Blueprint = GetBlueprint(b.blueprint_id)
 		if bp == null:
 			continue
-		if bp.produces_food <= 0:
-			continue  # хижина и прочее без производства
+		if bp.production_interval <= 0.0:
+			continue
+		if bp.outputs.is_empty():
+			continue
 		
 		b.production_timer -= delta
-		if b.production_timer <= 0.0:
-			ResourcesManager.food += bp.produces_food
-			b.production_timer = bp.production_timer  # снова 60 сек
+		if b.production_timer > 0.0:
+			continue
+		
+		# не хватает входа — ждем следующий тик (или сбрось таймер как хочешь)
+		if not ResourcesManager.has_amounts(bp.inputs):
+			b.production_timer = bp.production_interval
+			continue
+		
+		ResourcesManager.spend(bp.inputs)
+		for res in bp.outputs:
+			ResourcesManager.add_amount(res, bp.outputs[res])
+		
+		b.production_timer = bp.production_interval
 	
-func _register_types() -> void:
-	building_types["house"] = BuildingType.new(
-		"house",
-		"none",
-		["floor", "wall", "door", "window", "fence", "oven"]
-	)
-	building_types["farm"] = BuildingType.new(
-		"field",
-		"none",
-		["field", "floor", "wall", "door", "window", "fence", "oven"]
-	)
-	building_types["factory"] = BuildingType.new(
-		"mill",
-		"none",
-		["floor", "wall", "door", "window", "fence", "machines"]
-	)
-
 func _register_default_blueprints() -> void:
 	# заглушка house 2x2: пол + стены по краю + дверь
 	#var hut = Blueprint.new("house", "simple_hut", "dwelling")
 	var hut = Blueprint.new("house", "simple_hut")
-	hut.cost_wood = 20
+	hut.cost_wood_boards = 20
 	# floor
 	hut.add_cell(Vector2i(1, 1), "floor")
 	hut.add_cell(Vector2i(1, 2), "floor")
@@ -74,8 +67,9 @@ func _register_default_blueprints() -> void:
 	#var farm = Blueprint.new("farm", "simple_farm", "farmers")
 	var farm = Blueprint.new("farm", "simple_farm")
 	farm.cost_wood = 10
-	farm.produces_food = 5
-	farm.production_timer = 60.0
+	farm.production_interval = 60.0
+	farm.outputs = {"food": 5}
+	farm.inputs = {}
 	farm.add_cell(Vector2i(0, 0), "field")
 	farm.add_cell(Vector2i(0, 1), "field")
 	farm.add_cell(Vector2i(1, 0), "field")
@@ -84,9 +78,9 @@ func _register_default_blueprints() -> void:
 	# заглушка mill 3x4: стены по краю + дверь
 	var mill = Blueprint.new("factory", "simple_mill")
 	mill.cost_wood = 10
-	mill.intake_wood = 1
-	mill.produce_wood_boards = 2
-	mill.production_timer = 60.0
+	mill.production_interval = 60.0
+	mill.inputs = {"wood": 1}
+	mill.outputs = {"wood_boards": 4}
 	# fence
 	mill.add_cell(Vector2i(0, 0), "fence")
 	mill.add_cell(Vector2i(0, 1), "fence")
@@ -103,9 +97,28 @@ func _register_default_blueprints() -> void:
 	
 	mill.add_cell(Vector2i(1, 3), "door")
 	
+	# заглушка lumberjack_camp 3х3: пару заборчиков по краям
+	var lumberjack_camp = Blueprint.new("extractor", "simple_lumberjack_camp")
+	lumberjack_camp.cost_wood = 5
+	lumberjack_camp.production_interval = 60.0
+	lumberjack_camp.inputs = {}
+	lumberjack_camp.outputs = {"wood": 2}
+	# wall
+	lumberjack_camp.add_cell(Vector2i(0, 0), "wall")
+	lumberjack_camp.add_cell(Vector2i(2, 2), "wall")
+	# floor
+	lumberjack_camp.add_cell(Vector2i(0, 1), "floor")
+	lumberjack_camp.add_cell(Vector2i(0, 2), "floor")
+	lumberjack_camp.add_cell(Vector2i(1, 0), "floor")
+	lumberjack_camp.add_cell(Vector2i(1, 1), "floor")
+	lumberjack_camp.add_cell(Vector2i(1, 2), "floor")
+	lumberjack_camp.add_cell(Vector2i(2, 0), "floor")
+	lumberjack_camp.add_cell(Vector2i(2, 1), "floor")
+	
 	blueprints[hut.id] = hut
 	blueprints[farm.id] = farm
 	blueprints[mill.id] = mill
+	blueprints[lumberjack_camp.id] = lumberjack_camp
 	
 func GetBlueprint(blueprint_id: String) -> Blueprint:
 	return blueprints.get(blueprint_id, null)
@@ -119,7 +132,7 @@ func CreateBuilding(blueprint_id: String, origin: Vector2i) -> int:
 	b.id = next_id
 	b.blueprint_id = blueprint_id
 	b.origin = origin
-	b.production_timer = bp.production_timer
+	b.production_timer = bp.production_interval
 	
 	buildings[next_id] = b
 	building_created.emit(next_id)
