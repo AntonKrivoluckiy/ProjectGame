@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://h3y53aikc7xl"
-path="res://.godot/imported/Stone_vein.png-306e1e0c7a6db654c02d029cf05d80f2.ctex"
+uid="uid://c04hasn1c3uwh"
+path="res://.godot/imported/BaseCitizen.png-30f3f99c32074fc15223e61982c5eeff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/Stone_vein.png"
-dest_files=["res://.godot/imported/Stone_vein.png-306e1e0c7a6db654c02d029cf05d80f2.ctex"]
+source_file="res://Textures/Citizens/BaseCitizen.png"
+dest_files=["res://.godot/imported/BaseCitizen.png-30f3f99c32074fc15223e61982c5eeff.ctex"]
 
 [params]
 

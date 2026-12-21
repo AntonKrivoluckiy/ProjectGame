@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c04hasn1c3uwh"
-path="res://.godot/imported/BaseCitizen.png-6d8542ce1aa45ffd3849a36f029a0a7b.ctex"
+uid="uid://c0dcew202t7lj"
+path="res://.godot/imported/Gold_vein.png-5b1e15956e4005e9e753b9972013c6b7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/BaseCitizen.png"
-dest_files=["res://.godot/imported/BaseCitizen.png-6d8542ce1aa45ffd3849a36f029a0a7b.ctex"]
+source_file="res://Textures/Ores/Gold_vein.png"
+dest_files=["res://.godot/imported/Gold_vein.png-5b1e15956e4005e9e753b9972013c6b7.ctex"]
 
 [params]
 

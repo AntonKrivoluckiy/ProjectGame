@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://boisln0ptlig5"]
 
-[ext_resource type="Texture2D" uid="uid://b2v8a5h0vkevh" path="res://Textures/Maple_1.png" id="1_y4dia"]
-[ext_resource type="Texture2D" uid="uid://cd334s13h276a" path="res://Textures/Oak_1.png" id="2_rna05"]
-[ext_resource type="Texture2D" uid="uid://cje6e4oaxiok7" path="res://Textures/Oak_2.png" id="3_i5n05"]
-[ext_resource type="Texture2D" uid="uid://cjb0m0qimsf4i" path="res://Textures/Bush_1.png" id="4_qvlck"]
-[ext_resource type="Texture2D" uid="uid://cyjg34ytt7745" path="res://Textures/Bush_2.png" id="5_dks4w"]
-[ext_resource type="Texture2D" uid="uid://ck3a5o8khk5nb" path="res://Textures/Grass_1.png" id="6_krqvc"]
-[ext_resource type="Texture2D" uid="uid://b6rv6ukio5fqo" path="res://Textures/Grass_2.png" id="7_koexe"]
+[ext_resource type="Texture2D" uid="uid://b2v8a5h0vkevh" path="res://Textures/Plants/Maple_1.png" id="1_y4dia"]
+[ext_resource type="Texture2D" uid="uid://cd334s13h276a" path="res://Textures/Plants/Oak_1.png" id="2_rna05"]
+[ext_resource type="Texture2D" uid="uid://cje6e4oaxiok7" path="res://Textures/Plants/Oak_2.png" id="3_i5n05"]
+[ext_resource type="Texture2D" uid="uid://cjb0m0qimsf4i" path="res://Textures/Plants/Bush_1.png" id="4_qvlck"]
+[ext_resource type="Texture2D" uid="uid://cyjg34ytt7745" path="res://Textures/Plants/Bush_2.png" id="5_dks4w"]
+[ext_resource type="Texture2D" uid="uid://ck3a5o8khk5nb" path="res://Textures/Plants/Grass_1.png" id="6_krqvc"]
+[ext_resource type="Texture2D" uid="uid://b6rv6ukio5fqo" path="res://Textures/Plants/Grass_2.png" id="7_koexe"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wnd53"]
 animations = [{

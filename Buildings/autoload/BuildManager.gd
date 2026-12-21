@@ -30,20 +30,26 @@ func UpdateProduction(delta):
 			b.production_timer = bp.production_timer  # снова 60 сек
 	
 func _register_types() -> void:
-	building_types["dwelling"] = BuildingType.new(
-		"dwelling",
-		"housing",
-		["floor", "wall", "door", "window", "oven"]
+	building_types["house"] = BuildingType.new(
+		"house",
+		"none",
+		["floor", "wall", "door", "window", "fence", "oven"]
 	)
 	building_types["farm"] = BuildingType.new(
 		"field",
-		"farm",
-		["field", "floor", "wall", "door", "window", "oven"]
+		"none",
+		["field", "floor", "wall", "door", "window", "fence", "oven"]
+	)
+	building_types["factory"] = BuildingType.new(
+		"mill",
+		"none",
+		["floor", "wall", "door", "window", "fence", "machines"]
 	)
 
 func _register_default_blueprints() -> void:
 	# заглушка house 2x2: пол + стены по краю + дверь
-	var hut = Blueprint.new("hut", "simple_hut", "dwelling")
+	#var hut = Blueprint.new("house", "simple_hut", "dwelling")
+	var hut = Blueprint.new("house", "simple_hut")
 	hut.cost_wood = 20
 	# floor
 	hut.add_cell(Vector2i(1, 1), "floor")
@@ -65,7 +71,8 @@ func _register_default_blueprints() -> void:
 	hut.add_cell(Vector2i(3, 3), "wall")
 	
 	# заглушка farm 2х2: 4 поля
-	var farm = Blueprint.new("farm", "simple_farm", "farmers")
+	#var farm = Blueprint.new("farm", "simple_farm", "farmers")
+	var farm = Blueprint.new("farm", "simple_farm")
 	farm.cost_wood = 10
 	farm.produces_food = 5
 	farm.production_timer = 60.0
@@ -74,8 +81,31 @@ func _register_default_blueprints() -> void:
 	farm.add_cell(Vector2i(1, 0), "field")
 	farm.add_cell(Vector2i(1, 1), "field")
 	
+	# заглушка mill 3x4: стены по краю + дверь
+	var mill = Blueprint.new("factory", "simple_mill")
+	mill.cost_wood = 10
+	mill.intake_wood = 1
+	mill.produce_wood_boards = 2
+	mill.production_timer = 60.0
+	# fence
+	mill.add_cell(Vector2i(0, 0), "fence")
+	mill.add_cell(Vector2i(0, 1), "fence")
+	mill.add_cell(Vector2i(0, 2), "fence")
+	mill.add_cell(Vector2i(0, 3), "fence")
+	mill.add_cell(Vector2i(1, 0), "fence")
+	mill.add_cell(Vector2i(2, 0), "fence")
+	mill.add_cell(Vector2i(2, 1), "fence")
+	mill.add_cell(Vector2i(2, 2), "fence")
+	mill.add_cell(Vector2i(2, 3), "fence")
+	# flor
+	mill.add_cell(Vector2i(1, 1), "floor")
+	mill.add_cell(Vector2i(1, 2), "floor")
+	
+	mill.add_cell(Vector2i(1, 3), "door")
+	
 	blueprints[hut.id] = hut
 	blueprints[farm.id] = farm
+	blueprints[mill.id] = mill
 	
 func GetBlueprint(blueprint_id: String) -> Blueprint:
 	return blueprints.get(blueprint_id, null)
@@ -235,8 +265,14 @@ func _mark_cells_occupied(blueprint_id: String, origin: Vector2i, occupied: bool
 					map_cell.walk = true
 					map_cell.walk_speed = 0.4
 					
-					map_cell.build_type = bp
+					map_cell.build_type = blueprint_id
 					map_cell.build_tile_type = "field"
+				"fence":
+					map_cell.walk = true
+					map_cell.walk_speed = 0.05
+					
+					map_cell.build_type = blueprint_id
+					map_cell.build_tile_type = "fence"
 		else:
 			map_cell.have_builds = false
 			map_cell.walk = map_cell.base_walk

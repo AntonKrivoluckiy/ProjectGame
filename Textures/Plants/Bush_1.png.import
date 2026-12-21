@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2v8a5h0vkevh"
-path="res://.godot/imported/Maple_1.png-671b7e0891630dc307af6b17de9be3e4.ctex"
+uid="uid://cjb0m0qimsf4i"
+path="res://.godot/imported/Bush_1.png-09fe1280cd31cae0e31b80c79fdcf1cc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/Maple_1.png"
-dest_files=["res://.godot/imported/Maple_1.png-671b7e0891630dc307af6b17de9be3e4.ctex"]
+source_file="res://Textures/Plants/Bush_1.png"
+dest_files=["res://.godot/imported/Bush_1.png-09fe1280cd31cae0e31b80c79fdcf1cc.ctex"]
 
 [params]
 

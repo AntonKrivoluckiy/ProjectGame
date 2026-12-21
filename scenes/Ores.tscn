@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ci5vtatkxej31"]
 
-[ext_resource type="Texture2D" uid="uid://c0dcew202t7lj" path="res://Textures/Gold_vein.png" id="1_l00ia"]
-[ext_resource type="Texture2D" uid="uid://c1n1mrcrwapoa" path="res://Textures/Iron_vein.png" id="2_wfylb"]
-[ext_resource type="Texture2D" uid="uid://h3y53aikc7xl" path="res://Textures/Stone_vein.png" id="3_fy14x"]
+[ext_resource type="Texture2D" uid="uid://c0dcew202t7lj" path="res://Textures/Ores/Gold_vein.png" id="1_l00ia"]
+[ext_resource type="Texture2D" uid="uid://c1n1mrcrwapoa" path="res://Textures/Ores/Iron_vein.png" id="2_wfylb"]
+[ext_resource type="Texture2D" uid="uid://h3y53aikc7xl" path="res://Textures/Ores/Stone_vein.png" id="3_fy14x"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_usgnq"]
 animations = [{

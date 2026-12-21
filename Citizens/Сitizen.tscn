@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dj88xsyba1wwn"]
 
 [ext_resource type="Script" uid="uid://b000k0smjf62m" path="res://Citizens/CitizenVisual.gd" id="1_5lvt4"]
-[ext_resource type="Texture2D" uid="uid://bbmaju8qhsmt0" path="res://Textures/DeathCitizen.png" id="2_gddk6"]
-[ext_resource type="Texture2D" uid="uid://c04hasn1c3uwh" path="res://Textures/BaseCitizen.png" id="2_vkf5g"]
+[ext_resource type="Texture2D" uid="uid://bbmaju8qhsmt0" path="res://Textures/Citizens/DeathCitizen.png" id="2_gddk6"]
+[ext_resource type="Texture2D" uid="uid://c04hasn1c3uwh" path="res://Textures/Citizens/BaseCitizen.png" id="2_vkf5g"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_usgnq"]
 animations = [{

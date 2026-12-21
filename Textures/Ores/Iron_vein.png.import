@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cd334s13h276a"
-path="res://.godot/imported/Oak_1.png-9c71f488036c5a68c6d4b6233f1bd74b.ctex"
+uid="uid://c1n1mrcrwapoa"
+path="res://.godot/imported/Iron_vein.png-7ecb9210abcc463961ef8adb044d02e9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/Oak_1.png"
-dest_files=["res://.godot/imported/Oak_1.png-9c71f488036c5a68c6d4b6233f1bd74b.ctex"]
+source_file="res://Textures/Ores/Iron_vein.png"
+dest_files=["res://.godot/imported/Iron_vein.png-7ecb9210abcc463961ef8adb044d02e9.ctex"]
 
 [params]
 

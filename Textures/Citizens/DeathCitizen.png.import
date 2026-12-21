@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjb0m0qimsf4i"
-path="res://.godot/imported/Bush_1.png-d995f3f2fb6c9264ee186a560acdaf41.ctex"
+uid="uid://bbmaju8qhsmt0"
+path="res://.godot/imported/DeathCitizen.png-201428d2f40177266c56a5b55dd341e9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/Bush_1.png"
-dest_files=["res://.godot/imported/Bush_1.png-d995f3f2fb6c9264ee186a560acdaf41.ctex"]
+source_file="res://Textures/Citizens/DeathCitizen.png"
+dest_files=["res://.godot/imported/DeathCitizen.png-201428d2f40177266c56a5b55dd341e9.ctex"]
 
 [params]
 

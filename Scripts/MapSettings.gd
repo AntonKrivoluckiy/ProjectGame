@@ -90,7 +90,7 @@ func _on_wealth(index: int) -> void:
 	elif index == 1:
 		MapGenSettings.wealth = 10000
 	elif index == 2:
-		MapGenSettings.wealth = 20000
+		MapGenSettings.wealth = 50000
 	_highlight(_wealth_buttons, index)
 
 func _highlight(buttons: Array[Button], active: int) -> void:

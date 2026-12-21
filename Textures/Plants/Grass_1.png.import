@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bbmaju8qhsmt0"
-path="res://.godot/imported/DeathCitizen.png-ec930e45eb7040b97e1cedb82ec10911.ctex"
+uid="uid://ck3a5o8khk5nb"
+path="res://.godot/imported/Grass_1.png-9a3d5a4f866e70e38b8be24fd1d2d67c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/DeathCitizen.png"
-dest_files=["res://.godot/imported/DeathCitizen.png-ec930e45eb7040b97e1cedb82ec10911.ctex"]
+source_file="res://Textures/Plants/Grass_1.png"
+dest_files=["res://.godot/imported/Grass_1.png-9a3d5a4f866e70e38b8be24fd1d2d67c.ctex"]
 
 [params]
 
