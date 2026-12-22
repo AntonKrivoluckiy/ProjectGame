@@ -34,8 +34,6 @@ func execute_command(command: String) -> void:
 	
 	var inspect = get_tree().root.find_child("MapInspect", true, false)
 	
-	var speed_mode = false
-	
 	match cmd:
 		#HELP
 		"/help":
