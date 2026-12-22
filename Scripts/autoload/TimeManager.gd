@@ -39,19 +39,29 @@ func _process(delta: float) -> void:
 	if hours_advanced > 0 or game_delta > 0.0:
 		time_changed.emit(day, hour, int(minute))
 
+var _speed_before_pause: float = 1.0  # последняя ненулевая
+
 func set_speed(new_speed: float) -> void:
-	speed = maxf(new_speed, 0.0)
+	new_speed = maxf(new_speed, 0.0)
+	if is_equal_approx(speed, new_speed):
+		return
+	# запоминаем только реальную скорость, не паузу
+	if speed > 0.0:
+		_speed_before_pause = speed
+	speed = new_speed
 	speed_changed.emit(speed)
 
 func toggle_pause() -> void:
 	if speed > 0.0:
+		_speed_before_pause = speed
 		set_speed(0.0)
 	else:
-		set_speed(1.0)
+		# если вдруг 0 — подстраховка
+		var restore := _speed_before_pause if _speed_before_pause > 0.0 else 1.0
+		set_speed(restore)
 
 func get_time_string() -> String:
-	var datetime = get_phase()
-	return "Day %d  %02d:%02d datetime %s" % [day, hour, int(minute), datetime]
+	return "Day %d  %02d:%02d, %s" % [day, hour, int(minute), get_phase()]
 
 ## для фермы/голода позже: утро / день / вечер / ночь
 func get_phase() -> String:

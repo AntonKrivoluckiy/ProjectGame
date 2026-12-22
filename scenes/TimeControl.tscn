@@ -30,7 +30,7 @@ anchor_right = 1.0
 offset_bottom = 50.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 32
-text = "00:00"
+text = "Day 1 00:00, morning"
 horizontal_alignment = 1
 vertical_alignment = 1
 
